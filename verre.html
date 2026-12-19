@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verre estates</title>
+<meta name="claude:search" content="A luxury real estate website for a fictional agency called Verre, built as a portfolio demo. Full-screen photos of modern villas cross-fade in the hero, property cards stack on top of each other as you scroll, an interiors gallery can be dragged sideways, and a private viewing form sits at the end. Warm stone and black with large serif type and smooth scroll animation, like a high-end property portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e3d9,#141210);--ink:light-dark(#1a1714,#ede6da);--mute:light-dark(#6e665b,#a39a8c);--accent:#a4683f;--card:light-dark(#f4efe7,#1d1a17);--line:light-dark(#d3cabd,#2d2924)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.02;margin:0}
+p{margin:0}
+img{max-width:100%;display:block;color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.band{padding:clamp(70px,9vw,150px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em}.w>span{display:inline-block}
+
+nav{position:fixed;inset:0 0 auto;z-index:30;padding:0 max(5vw,16px);color:#fff;transition:background .5s,color .5s}
+nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);color:var(--ink)}
+nav .wrap{display:flex;align-items:center;gap:30px;height:72px}
+.logo{font:600 24px "Playfair Display",serif;letter-spacing:.24em;color:inherit;text-decoration:none}
+nav .links{display:flex;gap:28px;margin-left:auto}
+nav a{color:inherit;text-decoration:none}
+nav .cta{border:1px solid currentColor;padding:9px 18px;border-radius:999px}
+@media(max-width:760px){nav .links{display:none}nav .cta{margin-left:auto}}
+
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;color:#fff;background:#111}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.slides img.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 40%,rgba(0,0,0,.7))}
+.hero .in{position:absolute;z-index:2;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(30px,6vw,80px);display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.hero h1{font-size:clamp(50px,8.5vw,140px);max-width:10ch}
+.hero .side{display:grid;gap:14px;max-width:22em}
+.hero .side p{color:#eee6d8}
+.dots{display:flex;gap:8px}
+.dots button{width:46px;height:44px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.dots button::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(255,255,255,.35)}
+.dots button i{position:absolute;left:0;right:0;top:50%;height:2px;background:#fff;transform:scaleX(0);transform-origin:left}
+.dots .cap{color:#eee6d8;font-size:14px}
+
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
+.intro small{color:var(--mute);font-size:14px}
+.intro h2{font-size:clamp(34px,4.6vw,70px)}
+.intro h2 em{font-style:italic;color:var(--accent)}
+@media(max-width:800px){.intro{grid-template-columns:1fr}}
+
+/* stacked property cards */
+.stack{padding:0 max(5vw,16px) clamp(70px,9vw,150px)}
+.prop{position:sticky;top:90px;height:calc(100svh - 120px);min-height:520px;margin-bottom:40px;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:var(--card);box-shadow:0 -20px 60px -30px rgba(0,0,0,.35);max-width:1300px;margin-inline:auto}
+.prop .ph{position:relative;overflow:hidden}
+.prop .dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:2}
+.prop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prop .tx{padding:clamp(24px,3.5vw,50px);display:flex;flex-direction:column;gap:16px}
+.prop .no{color:var(--mute);font-size:14px}
+.prop h3{font-size:clamp(32px,3.6vw,56px)}
+.prop .price{font:500 26px "Playfair Display",serif;color:var(--accent)}
+.prop p{color:var(--mute)}
+.prop ul{list-style:none;margin:auto 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prop li b{display:block;font:500 28px "Playfair Display",serif;color:var(--ink)}
+@media(max-width:860px){.prop{grid-template-columns:1fr;grid-template-rows:1fr auto;top:80px}.prop .tx{gap:10px}.prop p{display:none}}
+
+/* interiors drag gallery */
+.inter{background:#141210;color:#ede6da;overflow:hidden}
+.inter .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.inter h2{font-size:clamp(44px,6vw,100px)}
+.inter .head p{color:#a39a8c;max-width:22em}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab;padding-bottom:10px}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.rail figure{margin:0;flex:none;width:min(80vw,520px);scroll-snap-align:start}
+.rail figure:nth-child(even){width:min(70vw,380px);margin-top:70px}
+.rail .ph{overflow:hidden;border-radius:16px;aspect-ratio:4/5;background:#2d2924}
+.rail .ph img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:scale 1.2s cubic-bezier(.2,.8,.2,1)}
+.rail figure:hover img{scale:1.06}
+.rail figcaption{margin-top:12px;color:#a39a8c;font-size:15px}
+.ctrl{display:flex;gap:10px;margin-top:26px}
+.ctrl button{width:52px;height:52px;border-radius:50%;border:1px solid #3a352f;background:none;cursor:pointer;font-size:20px}
+.prog{flex:1;align-self:center;height:2px;background:#3a352f;position:relative}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);width:20%}
+
+/* form */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+@media(max-width:860px){.visit{grid-template-columns:1fr}}
+.visit h2{font-size:clamp(40px,5.4vw,84px)}
+.visit .lead{color:var(--mute);margin-top:18px;max-width:26em}
+form{display:grid;gap:16px;background:var(--card);padding:clamp(22px,3vw,40px);border-radius:22px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,select,textarea{min-height:50px;border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px 0;font-size:17px;color:var(--ink);border-radius:0}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.send{min-height:56px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;cursor:pointer;position:relative;overflow:hidden}
+.send span{position:relative;z-index:1}
+.send::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateY(101%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.send:hover::before{transform:none}
+.ok{color:var(--accent);min-height:1.5em}
+footer{border-top:1px solid var(--line);padding:34px max(5vw,16px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top">VERRE</a>
+  <div class="links"><a href="#homes">Residences</a><a href="#interiors">Interiors</a></div>
+  <a class="cta" href="#visit">Private viewing</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="slides" id="slides">
+    <img class="on" src="1600596542815-ffad4c1539a9.jpg" alt="White modern villa under a blue sky">
+    <img src="1505843513577-22bb7d21e455.jpg" alt="Modern house lit up at night">
+    <img src="1613490493576-7fde63acd811.jpg" alt="White and timber villa">
+  </div>
+  <div class="in">
+    <h1 class="split">Homes made of light.</h1>
+    <div class="side">
+      <p>Verre represents a small number of modern residences with glass, stone and open water. Every home is visited by us before it is listed.</p>
+      <div class="dots" id="dots"><button type="button" aria-label="Photo 1"><i></i></button><button type="button" aria-label="Photo 2"><i></i></button><button type="button" aria-label="Photo 3"><i></i></button><span class="cap" id="cap">01 / 03</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band intro">
+  <small>Concept site · Verre is a fictional agency and these are sample listings. Photos from Unsplash.</small>
+  <h2 class="split">Four residences this season, each one chosen for <em>how it feels</em> at seven in the evening.</h2>
+</section>
+
+<section class="stack" id="homes"></section>
+
+<section class="band inter" id="interiors"><div class="wrap">
+  <div class="head"><h2 class="split">Inside</h2><p>Drag, swipe or use the arrows to walk through rooms from this season's homes.</p></div>
+  <div class="rail" id="rail"></div>
+  <div class="ctrl"><button type="button" id="prev" aria-label="Previous room">←</button><button type="button" id="next" aria-label="Next room">→</button><div class="prog"><i id="progI"></i></div></div>
+</div></section>
+
+<section class="band" id="visit"><div class="wrap visit">
+  <div><h2 class="split">Book a private viewing.</h2><p class="lead">Tell us which home and when suits you. An agent who has walked through it will show you around.</p></div>
+  <form id="form">
+    <label>Your name<input id="vName" autocomplete="name" required></label>
+    <label>Email<input id="vMail" type="email" autocomplete="email" required></label>
+    <label>Residence<select id="vHome"></select></label>
+    <label>Anything we should know<textarea id="vNote"></textarea></label>
+    <button class="send" type="submit"><span>Request viewing</span></button>
+    <p class="ok" id="ok" role="status"></p>
+  </form>
+</div></section>
+
+<footer><span>Concept design and front-end by Mahmoud Khalil · fictional agency · photos from Unsplash</span><span>VERRE</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G = !!(window.gsap && window.ScrollTrigger) && !reduce;
+const $ = id => document.getElementById(id);
+const E = id => `${id}.jpg`;
+
+document.querySelectorAll('.split').forEach(h => { h.innerHTML = h.innerHTML.trim().split(/\s+(?![^<]*>)/).map(w => `<span class="w"><span>${w}</span></span>`).join(' '); });
+
+const homes = [
+  {n:'Casa Albedo',loc:'Coastal hills',p:'$6.4M',img:'1783125127199-860da9744dcc',d:'A long white house set into the slope, with a lawn that runs to the edge of the pool.',f:[['5','Bedrooms'],['6,200','Sq ft'],['1.2','Acres'],['2024','Built']]},
+  {n:'The Glass Pavilion',loc:'Lakeside',p:'$8.9M',img:'1706808849780-7a04fbac83ef',d:'Floor-to-ceiling glass on three sides, a terrace for long dinners and a pool lit from below.',f:[['6','Bedrooms'],['7,800','Sq ft'],['2.0','Acres'],['2022','Built']]},
+  {n:'Villa Ombra',loc:'Olive valley',p:'$5.1M',img:'1602343168117-bb8ffe3e2e9f',d:'Stone, timber and shade. Built around a courtyard that stays cool through August.',f:[['4','Bedrooms'],['4,900','Sq ft'],['3.4','Acres'],['2019','Built']]},
+  {n:'House on the Water',loc:'Private cove',p:'$11.2M',img:'1670589953882-b94c9cb380f5',d:'A low modern house with its own pool deck and a view that changes every hour.',f:[['7','Bedrooms'],['9,100','Sq ft'],['1.8','Acres'],['2025','Built']]}
+];
+$('homes').innerHTML = homes.map((h,i) => `<article class="prop"><i class="dim"></i><div class="ph"><img src="${E(h.img)}" alt="${h.n}" loading="lazy"></div><div class="tx"><span class="no">0${i+1} · ${h.loc}</span><h3>${h.n}</h3><span class="price">${h.p}</span><p>${h.d}</p><ul>${h.f.map(([v,k])=>`<li><b>${v}</b>${k}</li>`).join('')}</ul></div></article>`).join('');
+$('vHome').innerHTML = homes.map(h => `<option>${h.n}</option>`).join('') + '<option>Not sure yet</option>';
+
+const rooms = [['1757524552833-4dba4949a5b2','Living room with fireplace and piano'],['1778731660397-6a66493be391','Kitchen with island and bar stools'],['1613545325278-f24b0cae1224','Bright living room'],['1682184805271-11671b7ecf4c','Lounge with a full-height window'],['1502005229762-cf1b2da7c5d6','Timber staircase'],['1564078516393-cf04bd966897','Reading corner by the window']];
+$('rail').innerHTML = rooms.map(r => `<figure><div class="ph"><img src="${E(r[0])}" alt="${r[1]}" loading="lazy" draggable="false"></div><figcaption>${r[1]}</figcaption></figure>`).join('');
+
+/* hero slideshow with progress bars */
+const slides = [...$('slides').children], dots = [...$('dots').querySelectorAll('button')];
+let si = 0, timer;
+function go(n, first){
+  const prev = slides[si]; si = (n + slides.length) % slides.length; const nx = slides[si];
+  $('cap').textContent = '0' + (si+1) + ' / 0' + slides.length;
+  dots.forEach((d,k) => { if (G) gsap.set(d.firstChild,{scaleX: k < si ? 1 : 0}); });
+  if (G){
+    gsap.set(nx,{zIndex:1}); gsap.set(prev,{zIndex:0});
+    if (!first) gsap.fromTo(nx,{opacity:1,clipPath:'inset(0 0 0 100%)',scale:1.15},{clipPath:'inset(0 0 0 0%)',duration:1.4,ease:'expo.inOut'});
+    gsap.to(nx,{scale:1,duration:7,ease:'none'});
+    gsap.fromTo(dots[si].firstChild,{scaleX:0},{scaleX:1,duration:6,ease:'none'});
+  } else { slides.forEach(s => s.classList.toggle('on', s===nx)); }
+  clearTimeout(timer); timer = setTimeout(() => go(si+1), 6000);
+}
+dots.forEach((d,k) => d.addEventListener('click', () => go(k)));
+if (G){ slides.forEach((s,k) => gsap.set(s,{opacity:k?0:1})); }
+
+/* drag gallery */
+const rail = $('rail');
+let down = false, sx = 0, sl = 0;
+rail.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = rail.scrollLeft; rail.classList.add('drag'); });
+addEventListener('pointerup', () => { down = false; rail.classList.remove('drag'); });
+addEventListener('pointermove', e => { if (down) rail.scrollLeft = sl - (e.clientX - sx) * 1.4; });
+const step = () => rail.children[0].getBoundingClientRect().width + 22;
+$('prev').addEventListener('click', () => rail.scrollBy({left:-step(),behavior:'smooth'}));
+$('next').addEventListener('click', () => rail.scrollBy({left:step(),behavior:'smooth'}));
+const upd = () => { const max = rail.scrollWidth - rail.clientWidth; $('progI').style.width = (20 + 80 * (max ? rail.scrollLeft/max : 0)) + '%'; };
+rail.addEventListener('scroll', upd, {passive:true}); upd();
+rail.addEventListener('keydown', e => { if (e.key==='ArrowRight') $('next').click(); if (e.key==='ArrowLeft') $('prev').click(); });
+rail.tabIndex = 0;
+
+$('form').addEventListener('submit', e => { e.preventDefault(); $('ok').textContent = 'Thank you. In a live site an agent would reply within a day; this demo sends nothing.'; e.target.reset(); });
+addEventListener('scroll', () => $('nav').classList.toggle('solid', scrollY > innerHeight*.8), {passive:true});
+
+/* motion */
+if (G){
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis){ const lenis = new Lenis({lerp:.08}); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); lenis.scrollTo(a.getAttribute('href'),{duration:1.6}); })); }
+  gsap.timeline()
+    .from('.hero',{clipPath:'inset(18% 12% 18% 12% round 30px)',duration:1.8,ease:'expo.inOut'})
+    .from(slides[0],{scale:1.4,duration:2.4,ease:'expo.out'},'<')
+    .from('.hero h1 .w>span',{yPercent:110,duration:1.2,stagger:.08,ease:'expo.out'},'-=1.4')
+    .from(['.hero .side p','.dots','nav .wrap > *'],{y:24,opacity:0,stagger:.08,duration:1,ease:'power3.out'},'-=1')
+    .add(() => go(0, true));
+  gsap.to('.slides',{yPercent:15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  document.querySelectorAll('.split').forEach(h => { if (!h.closest('.hero')) gsap.from(h.querySelectorAll('.w>span'),{yPercent:110,duration:1.2,stagger:.04,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 85%'}}); });
+
+  // each property card shrinks and dims as the next one slides over it
+  const props = gsap.utils.toArray('.prop');
+  props.forEach((p,i) => {
+    gsap.fromTo(p.querySelector('img'),{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:p,start:'top bottom',end:'top 90px',scrub:true}});
+    if (i < props.length - 1) { const st = {trigger:props[i+1],start:'top bottom',end:'top 90px',scrub:true}; gsap.to(p,{scale:.9,ease:'none',scrollTrigger:st}); gsap.to(p.querySelector('.dim'),{opacity:.45,ease:'none',scrollTrigger:{...st}}); }
+  });
+  gsap.from('.rail figure',{x:160,opacity:0,stagger:.1,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:'#rail',start:'top 85%'}});
+  gsap.from('#form > *',{y:30,opacity:0,stagger:.07,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#form',start:'top 85%'}});
+  addEventListener('load', () => ScrollTrigger.refresh());
+} else go(0, true);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

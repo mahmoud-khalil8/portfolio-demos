@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front-end demos · Mahmoud Khalil</title>
+<meta name="description" content="Animated front-end concept sites by Mahmoud Khalil, full-stack developer: fashion, watches, e-commerce, real estate and SaaS.">
+<meta property="og:title" content="Front-end demos · Mahmoud Khalil">
+<meta property="og:image" content="nove-thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0d0d0f;color:#f1efe9;font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(40px,7vw,90px) max(5vw,16px)}
+h1{font-size:clamp(40px,6vw,76px);line-height:1;margin:0 0 18px;letter-spacing:-.02em}
+.lead{color:#a8a59d;max-width:40em;font-size:18px}
+.links{display:flex;gap:16px;flex-wrap:wrap;margin:22px 0 50px}
+.links a{color:#f1efe9;border:1px solid #333;border-radius:999px;padding:10px 18px;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.card{background:#17171a;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;transition:translate .4s cubic-bezier(.2,.8,.2,1)}
+.card:hover{translate:0 -6px}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:scale .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{scale:1.04}
+.card .ph{overflow:hidden}
+.card div.t{padding:16px 18px 20px}
+.card h2{font-size:22px;margin:0 0 4px}
+.card p{margin:0;color:#a8a59d;font-size:15px}
+.card span{display:inline-block;margin-top:10px;font-size:13px;color:#ff7a50}
+footer{color:#77746c;font-size:14px;margin-top:50px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Front-end demos</h1>
+  <p class="lead">Concept sites I designed and built to show animation and UI work: smooth scrolling, scroll-driven scenes, pinned galleries, carts and filters. The brands are fictional; photos are from Unsplash.</p>
+  <div class="links"><a href="https://github.com/mahmoud-khalil8">GitHub</a><a href="https://www.linkedin.com/in/mahmoud-khalil-gad">LinkedIn</a></div>
+  <div class="grid">
+    <a class="card" href="nove.html"><div class="ph"><img src="nove-thumb.jpg" alt="Nove clothing site"></div><div class="t"><h2>Nove · clothing label</h2><p>Editorial hero, sideways lookbook, size picker and a sliding bag.</p><span>GSAP · ScrollTrigger · Lenis</span></div></a>
+    <a class="card" href="halden.html"><div class="ph"><img src="halden-thumb.jpg" alt="Halden watch site"></div><div class="t"><h2>Halden · watchmaker</h2><p>Live SVG watch on your time, pinned zoom sequence, model switcher.</p><span>SVG · GSAP · ScrollTrigger</span></div></a>
+    <a class="card" href="strade.html"><div class="ph"><img src="strade-thumb.jpg" alt="Strade sneaker shop"></div><div class="t"><h2>Strade · sneaker shop</h2><p>Filters, quick view, fly-to-cart, cart drawer and demo checkout.</p><span>Vanilla JS · GSAP</span></div></a>
+    <a class="card" href="verre.html"><div class="ph"><img src="verre-thumb.jpg" alt="Verre real estate site"></div><div class="t"><h2>Verre · luxury real estate</h2><p>Wipe slideshow, stacking property cards, drag gallery, viewing form.</p><span>GSAP · CSS sticky · Lenis</span></div></a>
+    <a class="card" href="larkspur.html"><div class="ph"><img src="larkspur-thumb.jpg" alt="Larkspur listings site"></div><div class="t"><h2>Larkspur · home listings</h2><p>Preloader, pinned featured homes, animated filtering, mortgage calculator.</p><span>GSAP · FLIP · Lenis</span></div></a>
+    <a class="card" href="sorta.html"><div class="ph"><img src="sorta-thumb.jpg" alt="Sorta SaaS landing page"></div><div class="t"><h2>Sorta · AI inbox SaaS</h2><p>Live inbox simulation, pinned steps, pricing toggle, canvas background.</p><span>Canvas · GSAP · ScrollTrigger</span></div></a>
+  </div>
+  <footer>Mahmoud Khalil · full-stack developer · Cairo (UTC+2)</footer>
+</div>
+</body>
+</html>

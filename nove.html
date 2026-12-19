@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nove clothing</title>
+<meta name="claude:search" content="A fashion brand website for a fictional clothing label called Nove, built as a portfolio demo. Editorial photos open in a split hero, a pinned lookbook scrolls sideways, and a shop grid lets visitors pick a size and add pieces to a sliding bag. Black, bone and red, oversized condensed type and smooth scroll animation, like a luxury fashion label's site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efebe4,#111);--ink:light-dark(#111,#efebe4);--mute:light-dark(#6b6660,#a39e97);--red:#d7261e;--line:light-dark(#d8d2c8,#2a2a2a);--card:light-dark(#e6e1d8,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:.92;margin:0;text-transform:uppercase}
+p{margin:0}
+img{max-width:100%;display:block;color:transparent}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.band{padding:clamp(60px,8vw,130px) max(4vw,16px)}
+.w{display:inline-block;overflow:hidden;vertical-align:top}.w>span{display:inline-block}
+
+nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:28px;padding:0 max(4vw,16px);height:64px;color:#fff;mix-blend-mode:difference}
+nav .logo{font:400 28px Anton,sans-serif;letter-spacing:.04em;text-decoration:none;color:#fff}
+nav .links{display:flex;gap:26px;margin-left:auto}
+nav a{color:#fff;text-decoration:none;font-weight:500}
+nav button{background:none;border:0;color:#fff;font-weight:600;cursor:pointer;min-height:44px}
+@media(max-width:720px){nav .links{display:none}nav button{margin-left:auto}}
+
+.hero{height:100svh;min-height:620px;position:relative;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;background:#111}
+.hero .h{position:relative;overflow:hidden}
+.hero .h img{width:100%;height:100%;object-fit:cover}
+.hero h1{position:absolute;left:0;right:0;bottom:-.08em;text-align:center;font-size:clamp(110px,31vw,520px);color:#efebe4;mix-blend-mode:difference;pointer-events:none;letter-spacing:-.01em}
+.hero .tag{position:absolute;left:max(4vw,16px);top:42%;color:#fff;max-width:17em;font-size:15px}
+.hero .tag b{display:block;font:400 26px Anton,sans-serif;text-transform:uppercase;margin-bottom:6px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero .h:last-of-type{display:none}.hero .tag{top:auto;bottom:34%}}
+
+.manifesto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+.manifesto small{font-size:14px;color:var(--mute)}
+.manifesto h2{font-size:clamp(40px,6.2vw,104px)}
+.manifesto h2 em{font-style:normal;color:var(--red)}
+@media(max-width:800px){.manifesto{grid-template-columns:1fr}}
+
+.marq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0}
+.marq .row{display:inline-flex;font:400 clamp(28px,4vw,56px) Anton,sans-serif;text-transform:uppercase}
+.marq span{padding-right:.5em}.marq span::after{content:"✦";color:var(--red);padding-left:.5em;font-size:.6em;vertical-align:.25em}
+
+.look{background:#111;color:#efebe4;overflow:hidden}
+.look .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding:clamp(60px,8vw,120px) max(4vw,16px) 36px}
+.look h2{font-size:clamp(56px,10vw,170px)}
+.look .top p{max-width:22em;color:#a39e97}
+.ltrack{display:flex;gap:clamp(14px,2vw,28px);padding:0 max(4vw,16px) clamp(60px,8vw,120px);width:max-content;align-items:flex-end}
+.lk{flex:none;width:min(70vw,420px)}
+.lk:nth-child(even){width:min(60vw,340px);margin-bottom:12vh}
+.lk .ph{overflow:hidden;aspect-ratio:3/4;max-height:66vh;background:#222}
+.lk .ph img{width:100%;height:100%;object-fit:cover;scale:1.15}
+.lk span{display:flex;justify-content:space-between;margin-top:12px;font-size:14px;color:#a39e97}
+@media(max-width:760px){.lwrap{overflow-x:auto;scroll-snap-type:x mandatory}.lk{scroll-snap-align:start}.lk:nth-child(even){margin-bottom:0}}
+
+.shop .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.shop h2{font-size:clamp(56px,9vw,150px)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:none;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;transition:background .3s,color .3s}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:28px 18px}
+.item .ph{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--card)}
+.item .ph img{width:100%;height:100%;object-fit:cover;transition:scale 1.2s cubic-bezier(.2,.8,.2,1)}
+.item:hover .ph img{scale:1.07}
+.item .new{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-size:12px;font-weight:600;padding:3px 8px}
+.sizes{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:6px;transform:translateY(130%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.item:hover .sizes,.item:focus-within .sizes{transform:none}
+@media(hover:none){.sizes{transform:none}}
+.sizes button{flex:1;min-height:44px;border:0;background:#efebe4;color:#111;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.sizes button:hover{background:#111;color:#efebe4}
+.item .row{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-weight:500}
+.item .row span:last-child{color:var(--mute)}
+
+.split2{display:grid;grid-template-columns:1fr 1fr;min-height:100svh;background:#111;color:#efebe4}
+.split2 .ph{overflow:hidden;position:relative}
+.split2 .ph img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover}
+.split2 .tx{display:flex;flex-direction:column;justify-content:center;gap:24px;padding:max(4vw,16px)}
+.split2 h2{font-size:clamp(48px,7vw,120px)}
+.split2 p{max-width:28em;color:#a39e97;font-size:18px}
+.split2 ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;border-top:1px solid #2a2a2a;padding-top:18px}
+.split2 li{display:flex;justify-content:space-between;gap:20px}
+.split2 li b{font:400 30px Anton,sans-serif;color:var(--red)}
+@media(max-width:800px){.split2{grid-template-columns:1fr}.split2 .ph{min-height:70vh}}
+
+footer{padding:60px max(4vw,16px) 30px;border-top:1px solid var(--line)}
+footer .big{font:400 clamp(90px,24vw,400px) Anton,sans-serif;line-height:.8;text-transform:uppercase}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:26px;color:var(--mute);font-size:14px}
+
+.bag{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:50;background:var(--bg);transform:translateX(100%);transition:transform .7s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column}
+.bag.open{transform:none}
+.bag header{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--line)}
+.bag header h3{font-size:30px}
+.bag header button{background:none;border:0;font-size:28px;cursor:pointer;min-width:44px;min-height:44px}
+.lines{flex:1;overflow:auto;padding:12px 20px;display:grid;gap:14px;align-content:start}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center}
+.line img{width:72px;height:92px;object-fit:cover;background:var(--card)}
+.line small{color:var(--mute)}
+.line button{background:none;border:0;color:var(--mute);cursor:pointer;min-height:44px;text-decoration:underline}
+.bag .foot{padding:20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.bag .tot{display:flex;justify-content:space-between;font-weight:600;font-size:18px}
+.bag .co{min-height:54px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.empty{color:var(--mute);padding:30px 0}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .5s}
+.scrim.open{opacity:1;pointer-events:auto}
+.fly{position:fixed;z-index:60;pointer-events:none;object-fit:cover}
+.toast{position:fixed;left:50%;bottom:22px;translate:-50% 140px;z-index:70;background:var(--ink);color:var(--bg);padding:12px 18px;transition:translate .5s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 32px)}
+.toast.show{translate:-50% 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top">NOVE</a>
+  <div class="links"><a href="#look">Lookbook</a><a href="#shop">Shop</a><a href="#made">How it's made</a></div>
+  <button type="button" id="bagBtn">Bag (<span id="bagN">0</span>)</button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="h"><img id="h1" src="1603189343302-e603f7add05a.jpg" alt="Model in a wide-sleeved black jacket"></div>
+  <div class="h"><img id="h2" src="1574015974293-817f0ebebb74.jpg" alt="Black and white portrait in a long-sleeved shirt"></div>
+  <p class="tag"><b>Winter 26</b>Twelve pieces cut from heavy wool and washed cotton, made to be worn for years.</p>
+  <h1 id="heroT"><span class="w"><span>N</span></span><span class="w"><span>O</span></span><span class="w"><span>V</span></span><span class="w"><span>E</span></span></h1>
+</header>
+
+<section class="band manifesto">
+  <small>Concept site · Nove is a fictional label built as a front-end portfolio piece. Photos from Unsplash.</small>
+  <h2 class="split">We make fewer clothes, <em>better</em>, and we tell you exactly where they come from.</h2>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="row" id="mq"></div></div>
+
+<section class="look" id="look">
+  <div class="top"><h2 class="split">Lookbook</h2><p>Shot on one grey afternoon. Keep scrolling to walk through the collection.</p></div>
+  <div class="lwrap"><div class="ltrack" id="ltrack"></div></div>
+</section>
+
+<section class="band shop" id="shop">
+  <div class="head">
+    <h2 class="split">The shop</h2>
+    <div class="tabs" id="tabs"><button class="on" type="button" data-c="">All</button><button type="button" data-c="Outerwear">Outerwear</button><button type="button" data-c="Tops">Tops</button><button type="button" data-c="Essentials">Essentials</button></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="split2" id="made">
+  <div class="ph"><img id="madeImg" src="1604882767135-b41fac508fff.jpg" alt="Brown coat hanging on a rack"></div>
+  <div class="tx">
+    <h2 class="split">Made slow</h2>
+    <p>Every Nove piece is cut in small runs, so nothing sits in a warehouse waiting for a sale. Here's the sample promise for this concept.</p>
+    <ul>
+      <li><span>Pieces in the collection</span><b>12</b></li>
+      <li><span>Free repairs, for life</span><b>Yes</b></li>
+      <li><span>Days to return, worn or not</span><b>60</b></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="big" id="footBig">NOVE</div>
+  <div class="row"><span>Concept design and front-end by Mahmoud Khalil · fictional label · photos from Unsplash</span><span>Winter 26</span></div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="bag" id="bag" aria-label="Shopping bag" data-lenis-prevent>
+  <header><h3>Your bag</h3><button type="button" id="bagClose" aria-label="Close bag">×</button></header>
+  <div class="lines" id="lines"></div>
+  <div class="foot"><div class="tot"><span>Subtotal</span><span id="tot">$0</span></div><button class="co" type="button" id="co">Checkout</button></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G = !!(window.gsap && window.ScrollTrigger) && !reduce;
+const $ = id => document.getElementById(id);
+const F = id => `${id}.jpg`;
+
+document.querySelectorAll('.split').forEach(h => {
+  h.innerHTML = h.innerHTML.trim().split(/\s+(?![^<]*>)/).map(w => `<span class="w"><span>${w}</span></span>`).join(' ');
+});
+$('mq').innerHTML = Array(4).fill(['Heavy wool','Washed cotton','Made in small runs','Free repairs','Winter 26']).flat().map(t=>`<span>${t}</span>`).join('');
+
+const looks = [['1580478491436-fd6a937acc9e','Look 01','Red wool blazer'],['1761637322362-113b4f6c633c','Look 02','Black suiting'],['1523398002811-999ca8dec234','Look 03','Field jacket'],['1562151270-c7d22ceb586a','Look 04','Yellow shirt dress'],['1574015974293-817f0ebebb74','Look 05','Black silk shirt'],['1635650804483-2a77a8c9e728','Look 06','White poplin shirt']];
+$('ltrack').innerHTML = looks.map(l => `<figure class="lk" style="margin:0"><div class="ph"><img src="${F(l[0])}" alt="${l[2]}" loading="lazy"></div><span><b>${l[1]}</b>${l[2]}</span></figure>`).join('');
+
+const items = [
+  {id:1,n:'Boxy wool coat',c:'Outerwear',p:420,img:'1604882767135-b41fac508fff',nw:1},
+  {id:2,n:'Field jacket',c:'Outerwear',p:310,img:'1523398002811-999ca8dec234'},
+  {id:3,n:'Poplin shirt',c:'Tops',p:120,img:'1556630184-066f7ac4e15f',nw:1},
+  {id:4,n:'V-neck knit, 3 colours',c:'Tops',p:140,img:'1548768041-2fceab4c0b85'},
+  {id:5,n:'Heavy crew tee',c:'Essentials',p:55,img:'1467043237213-65f2da53396f'},
+  {id:6,n:'Washed overshirt',c:'Tops',p:165,img:'1524282745852-a463fa495a7f'},
+  {id:7,n:'Everyday rail set',c:'Essentials',p:210,img:'1698515129669-7af840870238'},
+  {id:8,n:'Red wool blazer',c:'Outerwear',p:380,img:'1580478491436-fd6a937acc9e',nw:1}
+];
+const grid = $('grid');
+const render = cat => {
+  const list = items.filter(i => !cat || i.c === cat);
+  grid.innerHTML = list.map(i => `<article class="item" data-id="${i.id}"><div class="ph"><img src="${F(i.img)}" alt="${i.n}" loading="lazy">${i.nw?'<span class="new">New</span>':''}
+    <div class="sizes" role="group" aria-label="Add ${i.n} in size">${['XS','S','M','L','XL'].map(s=>`<button type="button" data-s="${s}">${s}</button>`).join('')}</div></div>
+    <div class="row"><span>${i.n}</span><span>$${i.p}</span></div></article>`).join('');
+  if (G) gsap.from('.item',{y:60,opacity:0,stagger:.06,duration:1,ease:'expo.out',clearProps:'all'});
+};
+render('');
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$('tabs').children].forEach(x => x.classList.toggle('on', x===b)); render(b.dataset.c); if (window.ScrollTrigger) ScrollTrigger.refresh(); });
+
+/* bag */
+let bag = [];
+try { bag = JSON.parse(localStorage.getItem('nove-bag') || '[]'); } catch(e) {}
+const save = () => { try { localStorage.setItem('nove-bag', JSON.stringify(bag)); } catch(e) {} };
+const drawBag = () => {
+  $('bagN').textContent = bag.length;
+  $('lines').innerHTML = bag.length ? bag.map((b,k) => { const i = items.find(x=>x.id===b.id); return `<div class="line"><img src="${F(i.img)}" alt=""><div><div>${i.n}</div><small>Size ${b.s}</small></div><div style="text-align:right">$${i.p}<br><button type="button" data-k="${k}">Remove</button></div></div>`; }).join('') : '<p class="empty">Your bag is empty. Hover a piece and pick a size to add it.</p>';
+  $('tot').textContent = '$' + bag.reduce((a,b) => a + items.find(x=>x.id===b.id).p, 0);
+};
+drawBag();
+const openBag = () => { $('bag').classList.add('open'); $('scrim').classList.add('open'); lenis && lenis.stop(); };
+const closeBag = () => { $('bag').classList.remove('open'); $('scrim').classList.remove('open'); lenis && lenis.start(); };
+$('bagBtn').addEventListener('click', openBag); $('bagClose').addEventListener('click', closeBag); $('scrim').addEventListener('click', closeBag);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeBag(); });
+$('lines').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; bag.splice(+b.dataset.k,1); save(); drawBag(); });
+$('co').addEventListener('click', () => toast(bag.length ? 'Checkout is a demo here. Nothing was charged.' : 'Add something first.'));
+grid.addEventListener('click', e => {
+  const s = e.target.closest('[data-s]'); if (!s) return;
+  const card = s.closest('.item'), id = +card.dataset.id;
+  bag.push({id, s:s.dataset.s}); save();
+  const src = card.querySelector('img'), r = src.getBoundingClientRect(), t = $('bagBtn').getBoundingClientRect();
+  if (G){
+    const f = src.cloneNode(); f.className = 'fly'; Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'}); document.body.appendChild(f);
+    gsap.to(f,{left:t.left,top:t.top,width:30,height:38,opacity:.3,duration:.9,ease:'power3.inOut',onComplete:()=>{ f.remove(); drawBag(); gsap.fromTo('#bagBtn',{scale:1.3},{scale:1,duration:.6,ease:'elastic.out(1,.4)'}); }});
+  } else drawBag();
+  toast(items.find(x=>x.id===id).n + ', size ' + s.dataset.s + ', added to your bag');
+});
+let tt; function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('show'), 2600); }
+
+/* motion */
+let lenis = null;
+if (G){
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis){ lenis = new Lenis({lerp:.09}); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); lenis.scrollTo(a.getAttribute('href'),{duration:1.4}); })); }
+
+  gsap.timeline()
+    .from('.hero .h',{clipPath:'inset(100% 0 0 0)',duration:1.4,stagger:.15,ease:'expo.inOut'})
+    .from(['#h1','#h2'],{scale:1.4,duration:2,ease:'expo.out'},'<.3')
+    .from('#heroT .w>span',{yPercent:110,duration:1.2,stagger:.08,ease:'expo.out'},'-=1.5')
+    .from('.hero .tag',{y:30,opacity:0,duration:1,ease:'power3.out'},'-=.8');
+  gsap.to('#h1',{yPercent:18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#h2',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#heroT',{yPercent:40,letterSpacing:'.1em',ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  document.querySelectorAll('.split').forEach(h => gsap.from(h.querySelectorAll('.w>span'),{yPercent:110,duration:1.1,stagger:.04,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 85%'}}));
+
+  const mq = gsap.to('#mq',{xPercent:-50,duration:26,ease:'none',repeat:-1}); let calm;
+  ScrollTrigger.create({onUpdate:s => { const v = s.getVelocity(), d = v<0?-1:1; gsap.to(mq,{timeScale:d*Math.min(7,1+Math.abs(v)/350),duration:.25,overwrite:true}); clearTimeout(calm); calm = setTimeout(()=>gsap.to(mq,{timeScale:d,duration:1.2,overwrite:true}),180); }});
+
+  gsap.matchMedia().add('(min-width: 761px)', () => {
+    const tr = $('ltrack'), dist = () => Math.max(0, tr.scrollWidth - innerWidth);
+    const tw = gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#look',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
+    tr.querySelectorAll('.lk').forEach(l => {
+      gsap.fromTo(l.querySelector('.ph'),{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',ease:'none',scrollTrigger:{trigger:l,containerAnimation:tw,start:'left 100%',end:'left 55%',scrub:true}});
+      gsap.fromTo(l.querySelector('img'),{xPercent:8},{xPercent:-8,ease:'none',scrollTrigger:{trigger:l,containerAnimation:tw,start:'left right',end:'right left',scrub:true}});
+    });
+  });
+
+  gsap.fromTo('#madeImg',{yPercent:-15},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.split2',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('.split2 li',{y:30,opacity:0,stagger:.1,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.split2 ul',start:'top 85%'}});
+  gsap.from('#footBig',{yPercent:60,opacity:0,ease:'expo.out',duration:1.4,scrollTrigger:{trigger:'footer',start:'top 85%'}});
+  addEventListener('load', () => ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden watches</title>
+<meta name="claude:search" content="A luxury watch brand website for a fictional watchmaker called Halden, built as a portfolio demo. A live analog watch face ticks to the visitor's real time, a pinned scroll sequence zooms into the watch while specifications appear, and a collection lets visitors switch models and see detail photos. Near-black with champagne gold, fine serif type and smooth scroll animation, like a Swiss watch maison's site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a09;--ink:#efe8dc;--mute:#9a9286;--gold:#c9a96a;--line:#2a2621;--card:#14120f}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1;margin:0}
+h1{font-size:clamp(52px,8vw,128px)}
+h2{font-size:clamp(40px,5.6vw,88px)}
+p{margin:0}
+img{max-width:100%;display:block;color:transparent}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.band{padding:clamp(64px,9vw,140px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}.w>span{display:inline-block}
+.eyebrow{color:var(--gold);font-size:15px;margin-bottom:18px}
+
+nav{position:fixed;inset:0 0 auto;z-index:30;padding:0 max(5vw,16px);transition:background .5s}
+nav.solid{background:rgba(11,10,9,.85);backdrop-filter:blur(10px)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:70px}
+.logo{font:600 26px "Cormorant Garamond",serif;letter-spacing:.3em;color:var(--ink);text-decoration:none}
+nav .links{display:flex;gap:28px;margin-left:auto}
+nav a{color:var(--ink);text-decoration:none;opacity:.8}
+nav a:hover{opacity:1}
+nav .cta{border:1px solid var(--gold);color:var(--gold);padding:9px 18px;border-radius:999px;opacity:1}
+@media(max-width:760px){nav .links{display:none}nav .cta{margin-left:auto}}
+
+/* hero: live watch */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:30px;padding:90px max(5vw,16px) 40px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:80vmax;height:80vmax;right:-30vmax;top:-20vmax;background:radial-gradient(circle,rgba(201,169,106,.16),transparent 60%);pointer-events:none}
+.hero p{color:var(--mute);font-size:18px;max-width:28em;margin:24px 0 34px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--gold);color:#0b0a09;text-decoration:none;font-weight:600}
+.btn.line{background:none;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+.dial{width:min(100%,520px);aspect-ratio:1;margin:0 auto;position:relative}
+.dial svg{width:100%;height:100%;overflow:visible}
+.now{text-align:center;color:var(--mute);font-size:14px;margin-top:14px;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.dial{width:min(80vw,420px)}}
+
+/* pinned zoom sequence */
+.seq{height:100svh;position:relative;overflow:hidden;background:#000}
+.seq .ph{position:absolute;inset:0}
+.seq .ph img{width:100%;height:100%;object-fit:cover}
+.seq .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.75))}
+.spec{position:absolute;max-width:20em;opacity:0}
+.spec b{display:block;font:500 clamp(44px,6vw,90px) "Cormorant Garamond",serif;color:var(--gold);line-height:1}
+.spec span{color:#d8d0c3}
+.s1{left:max(5vw,16px);top:18%}.s2{right:max(5vw,16px);top:40%;text-align:right}.s3{left:max(5vw,16px);bottom:14%}
+.seq h2{position:absolute;left:0;right:0;top:50%;translate:0 -50%;text-align:center;font-size:clamp(46px,8vw,130px);text-shadow:0 4px 40px rgba(0,0,0,.6)}
+
+/* collection */
+.col .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.col .top p{color:var(--mute);max-width:26em}
+.models{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+@media(max-width:860px){.models{grid-template-columns:1fr}}
+.stage{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--card)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.picker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.picker button{border:1px solid var(--line);background:none;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;transition:border-color .3s,color .3s}
+.picker button.on{border-color:var(--gold);color:var(--gold)}
+.info h3{font-size:clamp(36px,4vw,60px)}
+.info .price{font:500 28px "Cormorant Garamond",serif;color:var(--gold);margin:8px 0 18px}
+.info p{color:var(--mute);max-width:30em}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:10px 30px;margin:26px 0 30px;border-top:1px solid var(--line);padding-top:20px}
+.info dt{color:var(--mute)}.info dd{margin:0}
+.thumbs{display:flex;gap:10px;margin-top:12px}
+.thumbs button{width:72px;height:72px;padding:0;border:1px solid var(--line);background:var(--card);cursor:pointer;overflow:hidden;border-radius:4px}
+.thumbs button.on{border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs .mini{display:block;width:100%;height:100%;padding:6px;background:radial-gradient(circle at 50% 40%,#2a251e,#0e0d0b)}
+.thumbs .mini svg{width:100%;height:100%}
+.stage .render{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#2c261d,#0b0a09 70%)}
+.stage .render svg{width:72%;height:auto}
+
+/* craft */
+.craft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.craft{grid-template-columns:1fr}}
+.cr{position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:4px;background:var(--card)}
+.cr img{width:100%;height:118%;object-fit:cover}
+.cr .tx{position:absolute;inset:auto 0 0;padding:24px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.cr h3{font-size:34px}.cr p{color:#cfc6b8;font-size:15px;margin-top:6px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:60px;border-top:1px solid var(--line);padding-top:30px}
+@media(max-width:760px){.nums{grid-template-columns:1fr 1fr}}
+.nums b{display:block;font:500 clamp(48px,6vw,84px) "Cormorant Garamond",serif;color:var(--gold);line-height:1}
+.nums span{color:var(--mute)}
+
+.close{position:relative;min-height:90svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.close .ph{position:absolute;inset:0}
+.close .ph img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.close .in{position:relative;padding:0 16px}
+.close h2{max-width:13ch;margin:0 auto 30px}
+footer{border-top:1px solid var(--line);padding:34px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.toast{position:fixed;left:50%;bottom:22px;translate:-50% 140px;z-index:70;background:var(--gold);color:#0b0a09;padding:12px 18px;border-radius:999px;transition:translate .5s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 32px)}
+.toast.show{translate:-50% 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.spec{opacity:1}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top">HALDEN</a>
+  <div class="links"><a href="#collection">Collection</a><a href="#craft">Craft</a></div>
+  <a class="cta" href="#collection">Find yours</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div>
+    <div class="eyebrow">Concept site · fictional watchmaker</div>
+    <h1 class="split">Time, kept honestly.</h1>
+    <p>Halden makes three mechanical watches and nothing else. The one on the right is running on your time, right now.</p>
+    <a class="btn" href="#collection">See the collection</a><a class="btn line" href="#craft">How they're made</a>
+  </div>
+  <div>
+    <div class="dial" id="dial"></div>
+    <div class="now" id="now"></div>
+  </div>
+</header>
+
+<section class="seq" id="seq">
+  <div class="ph"><img id="seqImg" src="1670177257750-9b47927f68eb.jpg" alt="Watch with an open dial resting on dark stone"></div>
+  <h2 id="seqH">Look closer.</h2>
+  <div class="spec s1"><b>72 h</b><span>Power reserve. Take it off on Friday, it's still running on Monday.</span></div>
+  <div class="spec s2"><b>28,800</b><span>Beats per hour, for a smooth sweeping seconds hand.</span></div>
+  <div class="spec s3"><b>100 m</b><span>Water resistance, with a screw-down crown.</span></div>
+</section>
+
+<section class="band col" id="collection"><div class="wrap">
+  <div class="top"><h2 class="split">The collection</h2><p>Three models, each in one size. Pick one to see it from every side.</p></div>
+  <div class="models">
+    <div><div class="stage" id="stage"></div><div class="thumbs" id="thumbs"></div></div>
+    <div class="info">
+      <div class="picker" id="picker"></div>
+      <h3 id="mName"></h3>
+      <div class="price" id="mPrice"></div>
+      <p id="mDesc"></p>
+      <dl id="mSpecs"></dl>
+      <a class="btn" href="#collection" id="reserve">Reserve a viewing</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="craft" style="padding-top:0"><div class="wrap">
+  <h2 class="split" style="margin-bottom:40px">Made by hand, checked twice.</h2>
+  <div class="craft">
+    <article class="cr"><img src="1623998022151-6a4df88517cd.jpg" alt="Steel bracelet watch" loading="lazy"><div class="tx"><h3>The case</h3><p>Brushed and polished by hand, one face at a time.</p></div></article>
+    <article class="cr"><img src="1737733300472-8e856b7d1e5c.jpg" alt="Minimal black watch on a purple surface" loading="lazy"><div class="tx"><h3>The dial</h3><p>Layered, with applied markers you can feel.</p></div></article>
+    <article class="cr"><img src="1524226210521-77ff136cba2d.jpg" alt="Black watch on a wrist" loading="lazy"><div class="tx"><h3>The wrist</h3><p>Shaped to sit flat, so it slides under a cuff.</p></div></article>
+  </div>
+  <div class="nums">
+    <div><b data-n="3">3</b><span>Models, nothing else</span></div>
+    <div><b data-n="72">72</b><span>Hours of power reserve</span></div>
+    <div><b data-n="21">21</b><span>Days of timing tests</span></div>
+    <div><b data-n="10">10</b><span>Year service promise</span></div>
+  </div>
+  <p style="color:var(--mute);font-size:13px;margin-top:18px">Specifications are sample values for a fictional brand.</p>
+</div></section>
+
+<section class="close">
+  <div class="ph"><img id="closeImg" src="1737500611791-3254bf0ee0d6.jpg" alt="Minimal watch on a blue surface" loading="lazy"></div>
+  <div class="in"><h2 class="split">Wear it for a lifetime. Then pass it on.</h2><a class="btn" href="#collection">Choose your Halden</a></div>
+</section>
+
+<footer><span>Concept design and front-end by Mahmoud Khalil · fictional brand · photos from Unsplash</span><span>HALDEN</span></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G = !!(window.gsap && window.ScrollTrigger) && !reduce;
+const $ = id => document.getElementById(id);
+const W = id => `${id}.jpg`;
+
+document.querySelectorAll('.split').forEach(h => { h.innerHTML = h.textContent.trim().split(/\s+/).map(w => `<span class="w"><span>${w}</span></span>`).join(' '); });
+
+/* watch face drawn in SVG, metal shaded with gradients; one function for every model */
+const METAL = {gold:['#f3e2bd','#b8925a','#e9d3a2','#7a5c31'], steel:['#f4f6f8','#9aa3ad','#e3e7eb','#5d656e'], black:['#5a5a5a','#1d1d1d','#3d3d3d','#0a0a0a']};
+function watchSVG(o, k){
+  const m = METAL[o.metal], ix = o.ink || 'url(#'+k+'idx)';
+  const ticks = Array.from({length:60}, (_,i) => { const a = i*6*Math.PI/180; return i%5===0 ? `<rect x="-4" y="-168" width="8" height="26" rx="2" fill="${ix}" transform="rotate(${i*6})"/>` : `<line x1="${Math.sin(a)*160}" y1="${-Math.cos(a)*160}" x2="${Math.sin(a)*168}" y2="${-Math.cos(a)*168}" stroke="${o.minor}" stroke-width="1.4"/>`; }).join('');
+  return `<svg viewBox="-260 -270 520 540" role="img" aria-label="${o.label}">
+  <defs>
+    <radialGradient id="${k}face" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="${o.face[0]}"/><stop offset=".7" stop-color="${o.face[1]}"/><stop offset="1" stop-color="${o.face[2]}"/></radialGradient>
+    <linearGradient id="${k}bez" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m[0]}"/><stop offset=".35" stop-color="${m[1]}"/><stop offset=".6" stop-color="${m[2]}"/><stop offset="1" stop-color="${m[3]}"/></linearGradient>
+    <linearGradient id="${k}idx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${m[0]}"/><stop offset=".5" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[3]}"/></linearGradient>
+    <radialGradient id="${k}glass" cx="30%" cy="20%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="-72" y="-268" width="144" height="90" rx="18" fill="${o.strap}"/><rect x="-72" y="178" width="144" height="90" rx="18" fill="${o.strap}"/>
+  <rect x="226" y="-22" width="22" height="44" rx="6" fill="url(#${k}bez)"/>
+  <circle r="232" fill="url(#${k}bez)"/><circle r="214" fill="#15130f"/><circle r="206" fill="url(#${k}face)"/>
+  ${Array.from({length:120},(_,i)=>`<line y1="-206" y2="-196" stroke="${o.minor}" stroke-opacity=".5" stroke-width=".6" transform="rotate(${i*3})"/>`).join('')}
+  ${ticks}
+  <text y="-92" text-anchor="middle" fill="${o.logo}" font-family="Cormorant Garamond, serif" font-size="26" letter-spacing="7">HALDEN</text>
+  <text y="-68" text-anchor="middle" fill="${o.minor}" font-family="Manrope, sans-serif" font-size="9" letter-spacing="3">AUTOMATIC</text>
+  <g transform="translate(0 84)"><circle r="34" fill="${o.face[2]}" stroke="${o.minor}" stroke-opacity=".6"/>${Array.from({length:12},(_,i)=>`<line y1="-34" y2="-28" stroke="${o.minor}" transform="rotate(${i*30})"/>`).join('')}<line class="sub" y1="6" y2="-28" stroke="${o.logo}" stroke-width="1.6" transform="rotate(${o.sub||0})"/><circle r="3" fill="${o.logo}"/></g>
+  <rect x="120" y="-13" width="36" height="26" rx="3" fill="#efe8dc"/><text class="date" x="138" y="6" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="600" font-size="16" fill="#14171b">${new Date().getDate()}</text>
+  <g class="hH" transform="rotate(${o.h||305})"><path d="M-7 18 L-5 -100 L0 -110 L5 -100 L7 18 Z" fill="${o.hand || 'url(#'+k+'idx)'}"/></g>
+  <g class="hM" transform="rotate(${o.m||60})"><path d="M-5 22 L-3.5 -160 L0 -168 L3.5 -160 L5 22 Z" fill="${o.hand || 'url(#'+k+'idx)'}"/></g>
+  <g class="hS" transform="rotate(${o.s||200})"><line y1="40" y2="-176" stroke="${o.sec}" stroke-width="2"/><circle r="9" fill="${o.sec}"/></g>
+  <circle r="4" fill="#efe8dc"/><circle r="206" fill="url(#${k}glass)"/>
+</svg>`;
+}
+const STYLES = {
+  meridian:{label:'Halden Meridian render',metal:'gold',face:['#2a3d6b','#15204a','#0b1027'],minor:'#8f9bc0',logo:'#c9a96a',sec:'#d7261e',strap:'#1b2440'},
+  nocturne:{label:'Halden Nocturne render',metal:'black',face:['#2b2f36','#14171b','#0a0b0d'],minor:'#6b6f77',logo:'#9a9fa8',sec:'#d7261e',strap:'#111',ink:'#c8ccd3',hand:'#e6e8ec'},
+  field:{label:'Halden Field render',metal:'steel',face:['#ffffff','#efece4','#d9d4c8'],minor:'#8a857a',logo:'#2a2a2a',sec:'#1f4fd1',strap:'#7d858e',ink:'#1d1f22',hand:'#22252a'}
+};
+$('dial').innerHTML = watchSVG({...STYLES.meridian, label:'Watch showing your current time'}, 'hero');
+const qs = c => $('dial').querySelector(c);
+const hH = qs('.hH'), hM = qs('.hM'), hS = qs('.hS'), sub = qs('.sub'), dateEl = qs('.date');
+
+function tick(){
+  const d = new Date(), ms = d.getMilliseconds(), s = d.getSeconds() + (reduce ? 0 : ms/1000), m = d.getMinutes() + s/60, h = (d.getHours()%12) + m/60;
+  hH.setAttribute('transform',`rotate(${h*30})`); hM.setAttribute('transform',`rotate(${m*6})`); hS.setAttribute('transform',`rotate(${s*6})`);
+  sub.setAttribute('transform',`rotate(${(d.getMinutes()%60)*6})`);
+  dateEl.textContent = d.getDate();
+  $('now').textContent = 'Your local time · ' + d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+  reduce ? setTimeout(tick, 1000) : requestAnimationFrame(tick);
+}
+tick();
+if (!reduce) $('dial').addEventListener('pointermove', e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.transform = `perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*14}deg)`; });
+$('dial').addEventListener('pointerleave', e => e.currentTarget.style.transform = '');
+$('dial').style.transition = 'transform .4s cubic-bezier(.2,.8,.2,1)';
+
+/* collection */
+const models = [
+  {n:'Halden Meridian', p:'$4,200', d:'Gold case and a deep blue dial on a navy strap. The everyday watch that still feels like an occasion.', imgs:['r:meridian','1670177257750-9b47927f68eb'], s:[['Case','39 mm, gold-tone steel'],['Movement','Automatic, 72 h'],['Water','100 m'],['Strap','Navy leather']]},
+  {n:'Halden Nocturne', p:'$3,400', d:'A slim black watch with a mesh strap and almost nothing on the dial, made to disappear under a cuff.', imgs:['r:nocturne','1737733300472-8e856b7d1e5c','1524226210521-77ff136cba2d'], s:[['Case','40 mm, black steel'],['Movement','Automatic, 60 h'],['Water','50 m'],['Strap','Black steel mesh']]},
+  {n:'Halden Field', p:'$2,900', d:'White dial, polished steel, a bracelet that catches the light. Built to be worn every day and keep going.', imgs:['r:field','1623998024112-74fd3267d19c','1623998022151-6a4df88517cd'], s:[['Case','36 mm polished steel'],['Movement','Automatic, 60 h'],['Water','100 m'],['Strap','Steel link bracelet']]}
+];
+let cur = 0, shot = 0;
+$('picker').innerHTML = models.map((m,i) => `<button type="button" data-i="${i}">${m.n.replace('Halden ','')}</button>`).join('');
+function show(i, first){
+  cur = i; shot = 0;
+  const m = models[i];
+  [...$('picker').children].forEach((b,k) => b.classList.toggle('on', k===i));
+  $('mName').textContent = m.n; $('mPrice').textContent = m.p + ' · sample price'; $('mDesc').textContent = m.d;
+  $('mSpecs').innerHTML = m.s.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  $('thumbs').innerHTML = m.imgs.map((id,k) => `<button type="button" data-k="${k}" class="${k?'':'on'}" aria-label="${id.startsWith('r:')?'Studio render':'Photo '+k}">${id.startsWith('r:')?`<span class="mini">${watchSVG(STYLES[id.slice(2)],'t'+k+id.slice(2))}</span>`:`<img src="${W(id)}" alt="">`}</button>`).join('');
+  swap(m.imgs[0], first);
+  if (G && !first) gsap.from(['#mName','#mPrice','#mDesc','#mSpecs dt','#mSpecs dd'],{y:20,opacity:0,stagger:.03,duration:.7,ease:'power3.out'});
+}
+function swap(id, first){
+  const st = $('stage');
+  let img;
+  if (id.startsWith('r:')){ img = document.createElement('div'); img.className = 'render'; img.innerHTML = watchSVG(STYLES[id.slice(2)], 's'+Date.now()); }
+  else { img = new Image(); img.src = W(id); img.alt = models[cur].n; }
+  st.appendChild(img);
+  if (G && !first){
+    gsap.fromTo(img,{clipPath:'inset(0 0 0 100%)',scale:1.2},{clipPath:'inset(0 0 0 0%)',scale:1,duration:1.1,ease:'expo.inOut',onComplete:() => { while (st.children.length > 1) st.firstChild.remove(); }});
+  } else while (st.children.length > 1) st.firstChild.remove();
+}
+$('picker').addEventListener('click', e => { const b = e.target.closest('button'); if (b && +b.dataset.i !== cur) show(+b.dataset.i); });
+$('thumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || +b.dataset.k === shot) return; shot = +b.dataset.k; [...$('thumbs').children].forEach((x,k) => x.classList.toggle('on', k===shot)); swap(models[cur].imgs[shot]); });
+show(0, true);
+$('reserve').addEventListener('click', e => { e.preventDefault(); toast('Viewing requested for the ' + models[cur].n + '. Demo only, nothing was sent.'); });
+let tt; function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('show'), 3000); }
+
+addEventListener('scroll', () => $('nav').classList.toggle('solid', scrollY > 60), {passive:true});
+
+/* motion */
+if (!G){ document.querySelectorAll('.spec').forEach(s => s.style.opacity = 1); }
+else {
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis){ const lenis = new Lenis({lerp:.08}); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => { if (a.id !== 'reserve') a.addEventListener('click', e => { e.preventDefault(); lenis.scrollTo(a.getAttribute('href'),{duration:1.6}); }); }); }
+
+  gsap.timeline()
+    .from('#dial',{scale:.6,rotate:-40,opacity:0,duration:2,ease:'expo.out'})
+    .from('.hero .split .w>span',{yPercent:110,duration:1.2,stagger:.07,ease:'expo.out'},.2)
+    .from(['.hero .eyebrow','.hero p','.hero .btn','.now'],{y:24,opacity:0,stagger:.08,duration:1,ease:'power3.out'},.5);
+  gsap.to('#dial',{yPercent:20,scale:.9,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  document.querySelectorAll('.split').forEach(h => { if (!h.closest('.hero')) gsap.from(h.querySelectorAll('.w>span'),{yPercent:110,duration:1.2,stagger:.05,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 85%'}}); });
+
+  // pinned zoom: photo pushes in, headline fades, specs arrive one by one
+  const tl = gsap.timeline({scrollTrigger:{trigger:'#seq',start:'top top',end:'+=2400',pin:true,scrub:1}});
+  tl.fromTo('#seqImg',{scale:1},{scale:2.1,ease:'none',duration:4},0)
+    .to('#seqH',{opacity:0,y:-60,duration:.8},0.3)
+    .fromTo('.s1',{opacity:0,y:40},{opacity:1,y:0,duration:.6},1).to('.s1',{opacity:0,duration:.5},2)
+    .fromTo('.s2',{opacity:0,y:40},{opacity:1,y:0,duration:.6},2.1).to('.s2',{opacity:0,duration:.5},3)
+    .fromTo('.s3',{opacity:0,y:40},{opacity:1,y:0,duration:.6},3.1);
+
+  gsap.fromTo('#stage',{clipPath:'inset(12% 12% 12% 12%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:'#stage',start:'top 90%',end:'top 35%',scrub:true}});
+  document.querySelectorAll('.cr').forEach((c,i) => {
+    gsap.from(c,{y:100,opacity:0,duration:1.3,delay:i*.12,ease:'expo.out',scrollTrigger:{trigger:'.craft',start:'top 85%'}});
+    gsap.fromTo(c.querySelector('img'),{yPercent:-12},{yPercent:0,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+  document.querySelectorAll('.nums b').forEach(b => { const o = {v:0}; gsap.to(o,{v:+b.dataset.n,duration:2,ease:'power3.out',scrollTrigger:{trigger:b,start:'top 90%'},onUpdate:()=>b.textContent=Math.round(o.v)}); });
+  gsap.fromTo('#closeImg',{scale:1.3},{scale:1,ease:'none',scrollTrigger:{trigger:'.close',start:'top bottom',end:'bottom top',scrub:true}});
+  addEventListener('load', () => ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>
